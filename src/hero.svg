@@ -1,0 +1,193 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 400" width="1000" height="400" role="img" aria-labelledby="t d">
+  <title id="t">Player 1: Teo Diaz</title>
+  <desc id="d">Pathfinder · Senior Software Engineer · Cabify Rider</desc>
+  <style>
+    /*FONTS*/
+    .display { font-family: 'HudDisplay', 'Arial Black', sans-serif; font-weight: 800; }
+    .mono { font-family: 'HudMono', 'Courier New', monospace; }
+
+    .star { animation: twinkle 3s ease-in-out infinite; }
+    @keyframes twinkle { 0%, 100% { opacity: .9; } 50% { opacity: .2; } }
+
+    .gridline { animation: scroll 3.2s cubic-bezier(.6, 0, 1, .55) infinite; }
+    @keyframes scroll {
+      from { transform: translateY(0); opacity: 0; }
+      15% { opacity: .5; }
+      to { transform: translateY(112px); opacity: 1; }
+    }
+
+    .glitch-c { animation: glitch-c 6s steps(1) infinite; }
+    .glitch-m { animation: glitch-m 6s steps(1) infinite; }
+    @keyframes glitch-c {
+      0%, 88%, 100% { transform: translate(0, 0); opacity: 0; }
+      89% { transform: translate(-6px, 2px); opacity: .9; }
+      91% { transform: translate(4px, -1px); opacity: .9; }
+      93% { transform: translate(-2px, 0); opacity: .9; }
+      95% { opacity: 0; }
+    }
+    @keyframes glitch-m {
+      0%, 88%, 100% { transform: translate(0, 0); opacity: 0; }
+      89% { transform: translate(6px, -2px); opacity: .9; }
+      91% { transform: translate(-4px, 1px); opacity: .9; }
+      93% { transform: translate(2px, 0); opacity: .9; }
+      95% { opacity: 0; }
+    }
+    .title-main { animation: jolt 6s steps(1) infinite; }
+    @keyframes jolt { 0%, 88%, 95%, 100% { transform: none; } 90% { transform: skewX(-8deg); } 92% { transform: skewX(5deg); } }
+
+    .chute { animation: sway 5s ease-in-out infinite; transform-origin: 0 -20px; transform-box: view-box; }
+    .chute-drift { animation: drift 9s ease-in-out infinite; }
+    @keyframes sway { 0%, 100% { transform: rotate(-7deg); } 50% { transform: rotate(7deg); } }
+    @keyframes drift { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(14px, 18px); } }
+
+    .blink { animation: blink 1.2s steps(1) infinite; }
+    @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+
+    .scanband { animation: scanband 7s linear infinite; }
+    @keyframes scanband { from { transform: translateY(-80px); } to { transform: translateY(420px); } }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; }
+      .glitch-c, .glitch-m { opacity: 0; }
+    }
+  </style>
+
+  <defs>
+    <clipPath id="frame"><rect width="1000" height="400" rx="18"/></clipPath>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0d0221"/>
+      <stop offset=".55" stop-color="#261447"/>
+      <stop offset="1" stop-color="#6b1d5c"/>
+    </linearGradient>
+    <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2a0a3d"/>
+      <stop offset="1" stop-color="#0d0221"/>
+    </linearGradient>
+    <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f9c80e"/>
+      <stop offset=".5" stop-color="#ff6ad5"/>
+      <stop offset="1" stop-color="#ff2a6d"/>
+    </linearGradient>
+    <linearGradient id="chrome" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset=".45" stop-color="#9ff6ff"/>
+      <stop offset=".55" stop-color="#05d9e8"/>
+      <stop offset="1" stop-color="#ff6ad5"/>
+    </linearGradient>
+    <linearGradient id="band" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset=".5" stop-color="#ffffff" stop-opacity=".06"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <mask id="sun-stripes">
+      <rect x="380" y="160" width="240" height="140" fill="#fff"/>
+      <rect x="380" y="232" width="240" height="3" fill="#000"/>
+      <rect x="380" y="246" width="240" height="5" fill="#000"/>
+      <rect x="380" y="260" width="240" height="7" fill="#000"/>
+      <rect x="380" y="274" width="240" height="9" fill="#000"/>
+    </mask>
+    <clipPath id="above-horizon"><rect width="1000" height="290"/></clipPath>
+    <clipPath id="below-horizon"><rect y="290" width="1000" height="110"/></clipPath>
+    <filter id="glow" x="-20%" y="-50%" width="140%" height="200%">
+      <feGaussianBlur stdDeviation="5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="glow-soft" x="-20%" y="-50%" width="140%" height="200%">
+      <feGaussianBlur stdDeviation="2.5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <pattern id="scanlines" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect y="3" width="4" height="1" fill="#000" opacity=".28"/>
+    </pattern>
+  </defs>
+
+  <g clip-path="url(#frame)">
+    <rect width="1000" height="400" fill="url(#sky)"/>
+
+    <g fill="#d1f7ff">
+      <circle class="star" cx="62" cy="40" r="1.4"/>
+      <circle class="star" cx="140" cy="118" r="1" style="animation-delay:-1s"/>
+      <circle class="star" cx="250" cy="30" r="1.2" style="animation-delay:-2s"/>
+      <circle class="star" cx="330" cy="92" r="1" style="animation-delay:-.5s"/>
+      <circle class="star" cx="690" cy="34" r="1.3" style="animation-delay:-1.5s"/>
+      <circle class="star" cx="770" cy="110" r="1" style="animation-delay:-2.5s"/>
+      <circle class="star" cx="860" cy="52" r="1.5" style="animation-delay:-.8s"/>
+      <circle class="star" cx="940" cy="140" r="1" style="animation-delay:-1.8s"/>
+      <circle class="star" cx="560" cy="22" r="1" style="animation-delay:-2.2s"/>
+      <circle class="star" cx="420" cy="200" r=".9" style="animation-delay:-.3s"/>
+    </g>
+
+    <g clip-path="url(#above-horizon)">
+      <circle cx="500" cy="290" r="112" fill="url(#sun)" mask="url(#sun-stripes)" filter="url(#glow-soft)"/>
+    </g>
+
+    <polygon points="0,290 0,236 70,252 130,214 205,262 262,240 330,290" fill="#1a0b2e" stroke="#05d9e8" stroke-width="1.2" stroke-opacity=".7"/>
+    <polygon points="670,290 728,246 790,268 860,208 925,250 1000,226 1000,290" fill="#1a0b2e" stroke="#ff2a6d" stroke-width="1.2" stroke-opacity=".7"/>
+
+    <rect y="290" width="1000" height="110" fill="url(#ground)"/>
+    <g clip-path="url(#below-horizon)" stroke="#ff2a6d" stroke-width="1.3" filter="url(#glow-soft)">
+      <g stroke-opacity=".75">
+        <line x1="500" y1="290" x2="500" y2="400"/>
+        <line x1="530" y1="290" x2="700" y2="400"/><line x1="470" y1="290" x2="300" y2="400"/>
+        <line x1="560" y1="290" x2="900" y2="400"/><line x1="440" y1="290" x2="100" y2="400"/>
+        <line x1="590" y1="290" x2="1100" y2="400"/><line x1="410" y1="290" x2="-100" y2="400"/>
+        <line x1="620" y1="290" x2="1300" y2="400"/><line x1="380" y1="290" x2="-300" y2="400"/>
+        <line x1="650" y1="290" x2="1500" y2="400"/><line x1="350" y1="290" x2="-500" y2="400"/>
+        <line x1="680" y1="290" x2="1700" y2="400"/><line x1="320" y1="290" x2="-700" y2="400"/>
+      </g>
+      <g transform="translate(0 290)">
+        <line class="gridline" x1="0" x2="1000" y1="0" y2="0"/>
+        <line class="gridline" x1="0" x2="1000" y1="0" y2="0" style="animation-delay:-.4s"/>
+        <line class="gridline" x1="0" x2="1000" y1="0" y2="0" style="animation-delay:-.8s"/>
+        <line class="gridline" x1="0" x2="1000" y1="0" y2="0" style="animation-delay:-1.2s"/>
+        <line class="gridline" x1="0" x2="1000" y1="0" y2="0" style="animation-delay:-1.6s"/>
+        <line class="gridline" x1="0" x2="1000" y1="0" y2="0" style="animation-delay:-2s"/>
+        <line class="gridline" x1="0" x2="1000" y1="0" y2="0" style="animation-delay:-2.4s"/>
+        <line class="gridline" x1="0" x2="1000" y1="0" y2="0" style="animation-delay:-2.8s"/>
+      </g>
+    </g>
+    <line x1="0" y1="290" x2="1000" y2="290" stroke="#ff6ad5" stroke-width="2" filter="url(#glow)"/>
+
+    <g transform="translate(118 70)">
+      <g class="chute-drift">
+        <g class="chute" fill="none" stroke="#05d9e8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow-soft)">
+          <path d="M-38 0 Q0 -50 38 0"/>
+          <path d="M-38 0 Q-28.5 8 -19 0 Q-9.5 8 0 0 Q9.5 8 19 0 Q28.5 8 38 0"/>
+          <path d="M-38 0 L0 46 M-19 2 L0 46 M19 2 L0 46 M38 0 L0 46" stroke-width="1" stroke-opacity=".8"/>
+          <circle cx="0" cy="52" r="4.5" stroke="#ff6ad5"/>
+          <path d="M0 57 V70 M0 61 L-7 66 M0 61 L7 66 M0 70 L-5 80 M0 70 L5 80" stroke="#ff6ad5"/>
+        </g>
+      </g>
+    </g>
+
+    <text x="500" y="58" text-anchor="middle" class="mono" font-size="16" letter-spacing="7" fill="#05d9e8" filter="url(#glow-soft)">— PLAYER 1 —</text>
+
+    <g text-anchor="middle" class="display" font-size="82" letter-spacing="8">
+      <text class="glitch-c" x="500" y="140" fill="#05d9e8" style="mix-blend-mode:screen">TEO DIAZ</text>
+      <text class="glitch-m" x="500" y="140" fill="#ff2a6d" style="mix-blend-mode:screen">TEO DIAZ</text>
+      <g class="title-main" style="transform-origin:500px 120px">
+        <text x="500" y="140" fill="none" stroke="#ff2a6d" stroke-width="6" stroke-opacity=".55" filter="url(#glow)">TEO DIAZ</text>
+        <text x="500" y="140" fill="url(#chrome)">TEO DIAZ</text>
+      </g>
+    </g>
+
+    <clipPath id="type">
+      <rect x="196" y="160" width="0" height="40">
+        <animate attributeName="width" values="0;610;610" keyTimes="0;.35;1" dur="9s" repeatCount="indefinite"/>
+      </rect>
+    </clipPath>
+    <text x="500" y="186" text-anchor="middle" class="mono" font-size="19" letter-spacing="1.2" fill="#d1f7ff" clip-path="url(#type)">PATHFINDER · SENIOR SOFTWARE ENGINEER · CABIFY RIDER</text>
+    <rect class="blink" y="170" width="11" height="20" fill="#ff6ad5">
+      <animate attributeName="x" values="196;806;806" keyTimes="0;.35;1" dur="9s" repeatCount="indefinite"/>
+    </rect>
+
+    <g class="blink" style="animation-duration:1.6s" filter="url(#glow-soft)">
+      <polygon points="404,357 404,371 416,364" fill="#f9c80e"/>
+      <text x="426" y="370" class="mono" font-size="17" letter-spacing="5" fill="#f9c80e">PRESS START</text>
+    </g>
+
+    <rect class="scanband" width="1000" height="80" fill="url(#band)"/>
+    <rect width="1000" height="400" fill="url(#scanlines)"/>
+  </g>
+  <rect x="1" y="1" width="998" height="398" rx="17" fill="none" stroke="#ff6ad5" stroke-opacity=".5" stroke-width="2"/>
+</svg>
