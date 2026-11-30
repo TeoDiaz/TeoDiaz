@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 64" width="1000" height="64" role="img" aria-label="{{TEXT}}">
+  <style>
+    /*FONTS*/
+    .display { font-family: 'HudDisplay', 'Arial Black', sans-serif; font-weight: 800; }
+
+    .flicker { animation: flicker 7s steps(1) infinite; }
+    @keyframes flicker {
+      0%, 100% { opacity: 1; }
+      71% { opacity: .35; } 72% { opacity: 1; } 74% { opacity: .5; } 75% { opacity: 1; }
+    }
+    .runner { animation: run 4s linear infinite; }
+    @keyframes run { from { transform: translateX(0); } to { transform: translateX({{RUN}}px); } }
+
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
+  <defs>
+    <clipPath id="frame"><rect width="1000" height="64" rx="14"/></clipPath>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#0d0221"/>
+      <stop offset="1" stop-color="#241046"/>
+    </linearGradient>
+    <linearGradient id="trail" gradientUnits="userSpaceOnUse" x1="{{LINE_X}}" y1="0" x2="972" y2="0">
+      <stop offset="0" stop-color="#05d9e8" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#ff2a6d" stop-opacity=".15"/>
+    </linearGradient>
+    <filter id="glow" x="-10%" y="-60%" width="120%" height="220%">
+      <feGaussianBlur stdDeviation="3" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <g clip-path="url(#frame)">
+    <rect width="1000" height="64" fill="url(#bg)"/>
+    <polygon points="34,22 44,32 34,42 24,32" fill="#ff2a6d" filter="url(#glow)"/>
+    <text class="display flicker" x="60" y="42" font-size="26" letter-spacing="5" fill="#05d9e8" filter="url(#glow)">{{TEXT}}</text>
+    <line x1="{{LINE_X}}" y1="32" x2="972" y2="32" stroke="url(#trail)" stroke-width="2"/>
+    <circle class="runner" cx="{{LINE_X}}" cy="32" r="4" fill="#ff6ad5" filter="url(#glow)"/>
+  </g>
+  <rect x="1" y="1" width="998" height="62" rx="13" fill="none" stroke="#ff6ad5" stroke-opacity=".4" stroke-width="2"/>
+</svg>
