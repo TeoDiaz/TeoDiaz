@@ -1,9 +1,9 @@
 <p align="center">
-  <img src="assets/hero.svg" width="100%" alt="Player 1: Teo Diaz. Pathfinder, Senior Software Engineer at Cabify Rider.">
+  <img src="assets/hero.svg" width="100%" alt="Player 1: Teo Diaz. Senior Software Engineer at Cabify Rider.">
 </p>
 
 <p align="center">
-  <img src="assets/character.svg" width="100%" alt="Player profile. Class: Pathfinder. Rank: Senior Software Engineer (L4). Guild: Cabify, Rider. Base: Madrid. Origin: ex-paratrooper, Spanish Army. Languages: Elixir, Go, Swift, Kotlin, React. Abilities: Safe Landing, Scout, Scribe, Ownership Aura, Summoner, Mentor.">
+  <img src="assets/character.svg" width="100%" alt="Player profile. Senior Software Engineer. Guild: Cabify, Rider. Base: Madrid. Origin: ex-paratrooper, Spanish Army. Languages: Elixir, Go, Swift, Kotlin, React. Abilities: Safe Landing, Scout, Scribe, Ownership Aura, Summoner, Mentor.">
 </p>
 
 <img src="assets/title-quest-log.svg" width="100%" alt="Quest log">

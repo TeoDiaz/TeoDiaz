@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 400" width="1000" height="400" role="img" aria-labelledby="t d">
   <title id="t">Player 1: Teo Diaz</title>
-  <desc id="d">Pathfinder · Senior Software Engineer · Cabify Rider</desc>
+  <desc id="d">Senior Software Engineer · Cabify Rider</desc>
   <style>
     /*FONTS*/
     .display { font-family: 'HudDisplay', 'Arial Black', sans-serif; font-weight: 800; }
@@ -172,13 +172,13 @@
     </g>
 
     <clipPath id="type">
-      <rect x="196" y="160" width="0" height="40">
-        <animate attributeName="width" values="0;610;610" keyTimes="0;.35;1" dur="9s" repeatCount="indefinite"/>
+      <rect x="270" y="160" width="0" height="40">
+        <animate attributeName="width" values="0;462;462" keyTimes="0;.35;1" dur="9s" repeatCount="indefinite"/>
       </rect>
     </clipPath>
-    <text x="500" y="186" text-anchor="middle" class="mono" font-size="19" letter-spacing="1.2" fill="#d1f7ff" clip-path="url(#type)">PATHFINDER · SENIOR SOFTWARE ENGINEER · CABIFY RIDER</text>
+    <text x="500" y="186" text-anchor="middle" class="mono" font-size="19" letter-spacing="1.2" fill="#d1f7ff" clip-path="url(#type)">SENIOR SOFTWARE ENGINEER · CABIFY RIDER</text>
     <rect class="blink" y="170" width="11" height="20" fill="#ff6ad5">
-      <animate attributeName="x" values="196;806;806" keyTimes="0;.35;1" dur="9s" repeatCount="indefinite"/>
+      <animate attributeName="x" values="270;734;734" keyTimes="0;.35;1" dur="9s" repeatCount="indefinite"/>
     </rect>
 
     <g class="blink" style="animation-duration:1.6s" filter="url(#glow-soft)">
